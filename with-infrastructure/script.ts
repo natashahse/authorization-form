@@ -1,8 +1,4 @@
-
-function getElement<T extends HTMLElement>(
-    id: string,
-    elementType: new () => T
-): T {
+function getElement<T extends HTMLElement>(id: string, elementType: new () => T): T {
     const element = document.getElementById(id);
 
     if (!(element instanceof elementType)) {
