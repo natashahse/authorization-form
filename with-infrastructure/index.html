@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSE Beauty Studio — Вход</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <button type="button" class="logo" id="logo">
+            MUSE
+        </button>
+        <span class="studio">BEAUTY STUDIO</span>
+    </header>
+
+    <main>
+        <section class="login-section" aria-labelledby="login-title">
+
+            <p class="subtitle">ЛИЧНЫЙ АККАУНТ</p>
+            <h1 id="login-title">Вход</h1>
+
+            <div class="social-buttons">
+                <button type="button" class="social-button" id="google-button">
+                    Продолжить с Google
+                </button>
+
+                <button type="button" class="social-button" id="vk-button">
+                    Продолжить с VK
+                </button>
+            </div>
+
+            <div class="separator">
+                <span>или</span>
+            </div>
+
+            <form id="login-form" method="post">
+
+                <div class="form-group">
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="vsemprivet@mail.ru"
+                           autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password"
+                               placeholder="••••••••"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button" id="toggle-password"
+                                aria-label="Показать пароль">
+                            <svg width="22" height="22" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.5" aria-hidden="true">
+                                <path d="M2 12 Q12 -2 22 12 Q12 26 2 12 Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <label class="remember">
+                    <input type="checkbox" id="remember" name="remember">
+                    Запомнить меня
+                </label>
+
+                <button type="submit" class="login-button">
+                    Войти
+                </button>
+
+                <p id="login-message" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>MUSE BEAUTY STUDIO</p>
+    </footer>
+
+</body>
+</html>
