@@ -8,5 +8,11 @@
         "node": "24.24.0",
         "npm": "11.21.3"
     },
-    "scripts": {}
+    "scripts": {
+        "serve": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "vite": "^8.4.2"
+    }
 }
