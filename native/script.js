@@ -11,12 +11,15 @@ const correctPassword = "6767";
 
 form.noValidate = true;
 
+
 function validateEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-function showMessage(text) {
+
+function showMessage(text, type = "") {
     message.textContent = text;
+    message.className = type;
 }
 
 form.addEventListener("submit", (event) => {
@@ -26,23 +29,25 @@ form.addEventListener("submit", (event) => {
     const pass = password.value;
 
     if (!validateEmail(login)) {
-        showMessage("Введите корректную электронную почту");
+        showMessage("Введите корректную электронную почту", "error");
         return;
     }
 
     if (pass.length < 4) {
-        showMessage("Пароль должен содержать минимум 4 символа");
+        showMessage("Пароль должен содержать минимум 4 символа", "error");
         return;
     }
 
     if (login !== correctEmail || pass !== correctPassword) {
-        showMessage("Неверная почта или пароль");
+        showMessage("Неверная почта или пароль", "error");
         return;
     }
 
     saveSession(login);
-    showMessage("Вы успешно вошли!");
+    showMessage("Вы успешно вошли!", "success");
 });
+
+// Показать и скрыть пароль
 
 toggle.addEventListener("click", () => {
     if (password.type === "password") {
@@ -54,6 +59,8 @@ toggle.addEventListener("click", () => {
     }
 });
 
+// Вход через социальные сети
+
 document.getElementById("google-button").addEventListener("click", () => {
     showMessage("Вход через Google пока недоступен");
 });
@@ -62,6 +69,8 @@ document.getElementById("vk-button").addEventListener("click", () => {
     showMessage("Вход через VK пока недоступен");
 });
 
+// Очистка сообщений при вводе
+
 email.addEventListener("input", () => {
     showMessage("");
 });
@@ -69,6 +78,8 @@ email.addEventListener("input", () => {
 password.addEventListener("input", () => {
     showMessage("");
 });
+
+// Сохранение сессии
 
 function saveSession(login) {
     localStorage.removeItem("museEmail");
@@ -80,6 +91,8 @@ function saveSession(login) {
         sessionStorage.setItem("museEmail", login);
     }
 }
+
+// Восстановление сессии
 
 function restoreSession() {
     const savedEmail = localStorage.getItem("museEmail");
@@ -95,6 +108,8 @@ function restoreSession() {
     }
 }
 
+// Удаление сохраненных данных
+
 remember.addEventListener("change", () => {
     if (!remember.checked) {
         localStorage.removeItem("museEmail");
@@ -104,3 +119,13 @@ remember.addEventListener("change", () => {
 });
 
 restoreSession();
+
+// Пасхалка
+
+const logo = document.getElementById("logo");
+
+if (logo) {
+    logo.addEventListener("click", () => {
+        showMessage("MUSE — искусство быть собой.");
+    });
+}
