@@ -4,6 +4,7 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const message = document.getElementById("login-message");
 const toggle = document.getElementById("toggle-password");
+const remember = document.getElementById("remember");
 
 const correctEmail = "vsemprivet@mail.ru";
 const correctPassword = "6767";
@@ -39,6 +40,7 @@ form.addEventListener("submit", (event) => {
         return;
     }
 
+    saveSession(login);
     showMessage("Вы успешно вошли!");
 });
 
@@ -67,3 +69,38 @@ email.addEventListener("input", () => {
 password.addEventListener("input", () => {
     showMessage("");
 });
+
+function saveSession(login) {
+    localStorage.removeItem("museEmail");
+    sessionStorage.removeItem("museEmail");
+
+    if (remember.checked) {
+        localStorage.setItem("museEmail", login);
+    } else {
+        sessionStorage.setItem("museEmail", login);
+    }
+}
+
+function restoreSession() {
+    const savedEmail = localStorage.getItem("museEmail");
+    const sessionEmail = sessionStorage.getItem("museEmail");
+
+    if (savedEmail) {
+        email.value = savedEmail;
+        remember.checked = true;
+        showMessage("Сессия сохранена");
+    } else if (sessionEmail) {
+        email.value = sessionEmail;
+        showMessage("Сессия сохранена");
+    }
+}
+
+remember.addEventListener("change", () => {
+    if (!remember.checked) {
+        localStorage.removeItem("museEmail");
+        sessionStorage.removeItem("museEmail");
+        showMessage("");
+    }
+});
+
+restoreSession();
