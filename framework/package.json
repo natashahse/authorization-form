@@ -1,0 +1,39 @@
+{
+    "name": "muse-auth-react",
+    "version": "1.0.0",
+    "description": "Форма авторизации MUSE Beauty Studio",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": "24.24.0",
+        "npm": "11.21.3"
+    },
+    "scripts": {
+        "serve": "vite",
+        "build": "vite build",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier . --write",
+        "format:check": "prettier . --check",
+        "test": "vitest run"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.5",
+        "@types/node": "^24.19.5",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "eslint": "^9.39.5",
+        "globals": "^17.15.0",
+        "prettier": "^3.10.2",
+        "typescript": "5.9.3",
+        "typescript-eslint": "^8.75.0",
+        "vite": "^8.4.2",
+        "vitest": "^5.1.2"
+    },
+    "dependencies": {
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
+    }
+}
