@@ -10,18 +10,28 @@ type Message = {
     type: MessageType;
 };
 
+function restoreSession() {
+    for (const storage of [localStorage, sessionStorage]) {
+        const email = storage.getItem("museEmail");
+        const password = storage.getItem("musePassword");
+
+        if (email && password && checkLogin(email, password) === null) {
+            return { email, password, remember: storage === localStorage };
+        }
+    }
+
+    return { email: "", password: "", remember: false };
+}
+
 export default function App() {
-    const [email, setEmail] = useState(
-        () => localStorage.getItem("museEmail") || sessionStorage.getItem("museEmail") || ""
-    );
-
-    const [password, setPassword] = useState("");
+    const [saved] = useState(restoreSession);
+    const [email, setEmail] = useState(saved.email);
+    const [password, setPassword] = useState(saved.password);
     const [visible, setVisible] = useState(false);
-
-    const [remember, setRemember] = useState(() => Boolean(localStorage.getItem("museEmail")));
+    const [remember, setRemember] = useState(saved.remember);
 
     const [message, setMessage] = useState<Message>({
-        text: email ? "Сессия сохранена" : "",
+        text: saved.email ? "Сессия сохранена" : "",
         type: ""
     });
 
@@ -30,18 +40,17 @@ export default function App() {
     }
 
     function clearSession() {
-        localStorage.removeItem("museEmail");
-        sessionStorage.removeItem("museEmail");
+        for (const storage of [localStorage, sessionStorage]) {
+            storage.removeItem("museEmail");
+            storage.removeItem("musePassword");
+        }
     }
 
-    function saveSession(login: string) {
+    function saveSession(login: string, pass: string) {
         clearSession();
-
-        if (remember) {
-            localStorage.setItem("museEmail", login);
-        } else {
-            sessionStorage.setItem("museEmail", login);
-        }
+        const storage = remember ? localStorage : sessionStorage;
+        storage.setItem("museEmail", login);
+        storage.setItem("musePassword", pass);
     }
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -55,7 +64,7 @@ export default function App() {
             return;
         }
 
-        saveSession(login);
+        saveSession(login, password);
         showMessage("Вы успешно вошли!", "success");
     }
 

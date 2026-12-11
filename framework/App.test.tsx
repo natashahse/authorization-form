@@ -39,6 +39,8 @@ describe("Форма авторизации", () => {
 
         expect(screen.getByText("Вы успешно вошли!")).toBeTruthy();
         expect(sessionStorage.getItem("museEmail")).toBe("vsemprivet@mail.ru");
+        expect(sessionStorage.getItem("musePassword")).toBe("6767");
+        expect(localStorage.getItem("musePassword")).toBeNull();
     });
 
     it("Некорректная почта", async () => {
@@ -59,6 +61,8 @@ describe("Форма авторизации", () => {
         await user.click(screen.getByRole("button", { name: "Войти" }));
 
         expect(screen.getByText("Неверная почта или пароль")).toBeTruthy();
+        expect(localStorage.getItem("musePassword")).toBeNull();
+        expect(sessionStorage.getItem("musePassword")).toBeNull();
     });
 
     it("Короткий пароль", async () => {
@@ -98,11 +102,14 @@ describe("Форма авторизации", () => {
         await user.click(screen.getByRole("button", { name: "Войти" }));
 
         expect(localStorage.getItem("museEmail")).toBe("vsemprivet@mail.ru");
+        expect(localStorage.getItem("musePassword")).toBe("6767");
+        expect(sessionStorage.getItem("musePassword")).toBeNull();
         expect(sessionStorage.getItem("museEmail")).toBeNull();
     });
 
     it("Восстановление сохраненной сессии", () => {
         localStorage.setItem("museEmail", "vsemprivet@mail.ru");
+        localStorage.setItem("musePassword", "6767");
 
         render(<App />);
 
@@ -111,7 +118,49 @@ describe("Форма авторизации", () => {
             "vsemprivet@mail.ru"
         );
 
+        expect(screen.getByLabelText("Пароль")).toHaveProperty("value", "6767");
+        expect(screen.getByLabelText("Пароль")).toHaveProperty("type", "password");
+        expect(screen.getByLabelText("Запомнить меня")).toHaveProperty("checked", true);
         expect(screen.getByText("Сессия сохранена")).toBeTruthy();
+    });
+
+    it("Восстановление данных из sessionStorage", () => {
+        sessionStorage.setItem("museEmail", "vsemprivet@mail.ru");
+        sessionStorage.setItem("musePassword", "6767");
+
+        render(<App />);
+
+        expect(screen.getByLabelText("Электронная почта")).toHaveProperty(
+            "value",
+            "vsemprivet@mail.ru"
+        );
+        expect(screen.getByLabelText("Пароль")).toHaveProperty("value", "6767");
+        expect(screen.getByLabelText("Запомнить меня")).toHaveProperty("checked", false);
+    });
+
+    it("Удаление сохраненных данных", async () => {
+        const user = userEvent.setup();
+        localStorage.setItem("museEmail", "vsemprivet@mail.ru");
+        localStorage.setItem("musePassword", "6767");
+
+        render(<App />);
+        await user.click(screen.getByLabelText("Запомнить меня"));
+
+        for (const storage of [localStorage, sessionStorage]) {
+            expect(storage.getItem("museEmail")).toBeNull();
+            expect(storage.getItem("musePassword")).toBeNull();
+        }
+    });
+
+    it("Неполная или неверная пара не восстанавливается", () => {
+        localStorage.setItem("museEmail", "vsemprivet@mail.ru");
+        sessionStorage.setItem("museEmail", "vsemprivet@mail.ru");
+        sessionStorage.setItem("musePassword", "1234");
+
+        render(<App />);
+
+        expect(screen.getByLabelText("Электронная почта")).toHaveProperty("value", "");
+        expect(screen.getByLabelText("Пароль")).toHaveProperty("value", "");
     });
 
     it("Социальные кнопки", async () => {

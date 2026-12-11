@@ -39,7 +39,7 @@ form.addEventListener("submit", (event) => {
         return;
     }
 
-    saveSession(login);
+    saveSession(login, pass);
     showMessage("Вы успешно вошли!", "success");
 });
 
@@ -72,35 +72,38 @@ password.addEventListener("input", () => {
     showMessage("");
 });
 
-function saveSession(login: string): void {
-    localStorage.removeItem("museEmail");
-    sessionStorage.removeItem("museEmail");
-
-    if (remember.checked) {
-        localStorage.setItem("museEmail", login);
-    } else {
-        sessionStorage.setItem("museEmail", login);
+function clearSession(): void {
+    for (const storage of [localStorage, sessionStorage]) {
+        storage.removeItem("museEmail");
+        storage.removeItem("musePassword");
     }
 }
 
-function restoreSession(): void {
-    const savedEmail = localStorage.getItem("museEmail");
-    const sessionEmail = sessionStorage.getItem("museEmail");
+function saveSession(login: string, pass: string): void {
+    clearSession();
+    const storage = remember.checked ? localStorage : sessionStorage;
+    storage.setItem("museEmail", login);
+    storage.setItem("musePassword", pass);
+}
 
-    if (savedEmail) {
-        email.value = savedEmail;
-        remember.checked = true;
-        showMessage("Сессия сохранена");
-    } else if (sessionEmail) {
-        email.value = sessionEmail;
-        showMessage("Сессия сохранена");
+function restoreSession(): void {
+    for (const storage of [localStorage, sessionStorage]) {
+        const savedEmail = storage.getItem("museEmail");
+        const savedPassword = storage.getItem("musePassword");
+
+        if (savedEmail && savedPassword && checkLogin(savedEmail, savedPassword) === null) {
+            email.value = savedEmail;
+            password.value = savedPassword;
+            remember.checked = storage === localStorage;
+            showMessage("Сессия сохранена");
+            return;
+        }
     }
 }
 
 remember.addEventListener("change", () => {
     if (!remember.checked) {
-        localStorage.removeItem("museEmail");
-        sessionStorage.removeItem("museEmail");
+        clearSession();
         showMessage("");
     }
 });
