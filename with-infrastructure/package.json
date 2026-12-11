@@ -10,9 +10,11 @@
     },
     "scripts": {
         "serve": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "typecheck": "tsc --noEmit"
     },
     "devDependencies": {
+        "typescript": "^7.0.2",
         "vite": "^8.4.2"
     }
 }

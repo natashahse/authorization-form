@@ -1,23 +1,36 @@
 
-const form = document.getElementById("login-form");
-const email = document.getElementById("email");
-const password = document.getElementById("password");
-const message = document.getElementById("login-message");
-const toggle = document.getElementById("toggle-password");
-const remember = document.getElementById("remember");
+function getElement<T extends HTMLElement>(
+    id: string,
+    elementType: new () => T
+): T {
+    const element = document.getElementById(id);
 
-const correctEmail = "vsemprivet@mail.ru";
-const correctPassword = "6767";
+    if (!(element instanceof elementType)) {
+        throw new Error(`Элемент ${id} не найден или имеет неверный тип`);
+    }
+
+    return element;
+}
+
+const form = getElement("login-form", HTMLFormElement);
+const email = getElement("email", HTMLInputElement);
+const password = getElement("password", HTMLInputElement);
+const message = getElement("login-message", HTMLParagraphElement);
+const toggle = getElement("toggle-password", HTMLButtonElement);
+const remember = getElement("remember", HTMLInputElement);
+
+const correctEmail: string = "vsemprivet@mail.ru";
+const correctPassword: string = "6767";
+
+type MessageType = "" | "error" | "success";
 
 form.noValidate = true;
 
-
-function validateEmail(value) {
+function validateEmail(value: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-
-function showMessage(text, type = "") {
+function showMessage(text: string, type: MessageType = ""): void {
     message.textContent = text;
     message.className = type;
 }
@@ -47,8 +60,6 @@ form.addEventListener("submit", (event) => {
     showMessage("Вы успешно вошли!", "success");
 });
 
-// Показать и скрыть пароль
-
 toggle.addEventListener("click", () => {
     if (password.type === "password") {
         password.type = "text";
@@ -59,17 +70,16 @@ toggle.addEventListener("click", () => {
     }
 });
 
-// Вход через социальные сети
+const google = getElement("google-button", HTMLButtonElement);
+const vk = getElement("vk-button", HTMLButtonElement);
 
-document.getElementById("google-button").addEventListener("click", () => {
+google.addEventListener("click", () => {
     showMessage("Вход через Google пока недоступен");
 });
 
-document.getElementById("vk-button").addEventListener("click", () => {
+vk.addEventListener("click", () => {
     showMessage("Вход через VK пока недоступен");
 });
-
-// Очистка сообщений при вводе
 
 email.addEventListener("input", () => {
     showMessage("");
@@ -79,9 +89,7 @@ password.addEventListener("input", () => {
     showMessage("");
 });
 
-// Сохранение сессии
-
-function saveSession(login) {
+function saveSession(login: string): void {
     localStorage.removeItem("museEmail");
     sessionStorage.removeItem("museEmail");
 
@@ -92,9 +100,7 @@ function saveSession(login) {
     }
 }
 
-// Восстановление сессии
-
-function restoreSession() {
+function restoreSession(): void {
     const savedEmail = localStorage.getItem("museEmail");
     const sessionEmail = sessionStorage.getItem("museEmail");
 
@@ -108,8 +114,6 @@ function restoreSession() {
     }
 }
 
-// Удаление сохраненных данных
-
 remember.addEventListener("change", () => {
     if (!remember.checked) {
         localStorage.removeItem("museEmail");
@@ -120,12 +124,8 @@ remember.addEventListener("change", () => {
 
 restoreSession();
 
-// Пасхалка
+const logo = getElement("logo", HTMLButtonElement);
 
-const logo = document.getElementById("logo");
-
-if (logo) {
-    logo.addEventListener("click", () => {
-        showMessage("MUSE — искусство быть собой.");
-    });
-}
+logo.addEventListener("click", () => {
+    showMessage("MUSE — искусство быть собой.");
+});
