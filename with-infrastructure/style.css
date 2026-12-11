@@ -5,6 +5,7 @@
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     background-color: #fafafa;
@@ -17,8 +18,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 24px 32px 0;
-    padding: 24px 28px;
+    flex-shrink: 0;
+    margin: 16px 32px 0;
+    padding: 14px 28px;
     background-color: #ffffff;
     border: 1px solid #dddddd;
     border-radius: 16px;
@@ -43,11 +45,11 @@ body {
 }
 
 main {
-    flex: 1;
+    flex: 1 0 auto;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 40px 24px;
+    padding: 20px 24px;
 }
 
 .login-section {
@@ -57,22 +59,22 @@ main {
 }
 
 .subtitle {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
     font-size: 13px;
     letter-spacing: 1px;
     color: #666666;
 }
 
 h1 {
-    margin: 0 0 24px;
-    font-size: 38px;
+    margin: 0 0 16px;
+    font-size: 36px;
     font-weight: 400;
 }
 
 .social-buttons {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
 button {
@@ -87,8 +89,8 @@ button {
 
 .social-button {
     width: 100%;
-    min-height: 48px;
-    padding: 12px;
+    min-height: 44px;
+    padding: 10px;
     border: 1px solid #aaaaaa;
     background-color: #ffffff;
     color: #151515;
@@ -103,7 +105,7 @@ button {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin: 26px 0;
+    margin: 14px 0;
     color: #666666;
 }
 
@@ -118,8 +120,8 @@ button {
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 18px;
+    gap: 6px;
+    margin-bottom: 12px;
 }
 
 label {
@@ -130,8 +132,8 @@ input[type="email"],
 input[type="password"],
 input[type="text"] {
     width: 100%;
-    height: 48px;
-    padding: 12px;
+    height: 44px;
+    padding: 10px 12px;
     border: 1px solid #aaaaaa;
     background-color: #ffffff;
     color: #151515;
@@ -165,7 +167,7 @@ input:focus {
     top: 0;
     right: 0;
     width: 44px;
-    height: 48px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -183,7 +185,7 @@ input:focus {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     color: #555555;
     cursor: pointer;
 }
@@ -198,8 +200,8 @@ input[type="checkbox"] {
 
 .login-button {
     width: 100%;
-    min-height: 52px;
-    padding: 14px;
+    min-height: 46px;
+    padding: 10px;
     border: 1px solid #151515;
     background-color: #151515;
     color: #ffffff;
@@ -226,7 +228,8 @@ input:focus-visible {
 }
 
 #login-message {
-    margin: 12px 0 0;
+    margin: 8px 0 0;
+    min-height: 39px;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -240,7 +243,7 @@ input:focus-visible {
     color: #151515;
     background-color: #eeeeee;
     border: 1px solid #cccccc;
-    padding: 14px;
+    padding: 8px;
     text-align: center;
     animation: success 0.5s ease;
 }
@@ -250,7 +253,8 @@ input:focus-visible {
 }
 
 .footer {
-    padding: 16px;
+    flex-shrink: 0;
+    padding: 12px;
     text-align: center;
     color: #757575;
     font-size: 11px;
@@ -303,19 +307,15 @@ input:focus-visible {
 
 @media (max-width: 768px) {
     .header {
-        margin: 16px 16px 0;
-        padding: 20px;
-    }
-
-    main {
-        padding: 32px 24px;
+        margin: 12px 16px 0;
+        padding: 14px 20px;
     }
 }
 
 @media (max-width: 480px) {
     .header {
         margin: 12px 12px 0;
-        padding: 16px;
+        padding: 12px 16px;
         border-radius: 12px;
     }
 
@@ -329,16 +329,43 @@ input:focus-visible {
     }
 
     main {
-        align-items: flex-start;
-        padding: 36px 24px;
+        padding: 16px 24px;
     }
 
     h1 {
         font-size: 32px;
     }
+}
 
-    .login-section {
-        max-width: 100%;
+@media (max-height: 700px) {
+    .header {
+        margin-top: 8px;
+        padding-block: 10px;
+    }
+
+    main {
+        padding-block: 10px;
+    }
+
+    .subtitle {
+        margin-bottom: 4px;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .separator {
+        margin: 10px 0;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    .footer {
+        padding: 8px;
     }
 }
 
