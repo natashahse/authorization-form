@@ -1,3 +1,5 @@
+import { checkLogin } from "./auth";
+
 function getElement<T extends HTMLElement>(id: string, elementType: new () => T): T {
     const element = document.getElementById(id);
 
@@ -15,16 +17,9 @@ const message = getElement("login-message", HTMLParagraphElement);
 const toggle = getElement("toggle-password", HTMLButtonElement);
 const remember = getElement("remember", HTMLInputElement);
 
-const correctEmail: string = "vsemprivet@mail.ru";
-const correctPassword: string = "6767";
-
 type MessageType = "" | "error" | "success";
 
 form.noValidate = true;
-
-function validateEmail(value: string): boolean {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
 
 function showMessage(text: string, type: MessageType = ""): void {
     message.textContent = text;
@@ -37,18 +32,10 @@ form.addEventListener("submit", (event) => {
     const login = email.value.trim();
     const pass = password.value;
 
-    if (!validateEmail(login)) {
-        showMessage("Введите корректную электронную почту", "error");
-        return;
-    }
+    const error = checkLogin(login, pass);
 
-    if (pass.length < 4) {
-        showMessage("Пароль должен содержать минимум 4 символа", "error");
-        return;
-    }
-
-    if (login !== correctEmail || pass !== correctPassword) {
-        showMessage("Неверная почта или пароль", "error");
+    if (error !== null) {
+        showMessage(error, "error");
         return;
     }
 
